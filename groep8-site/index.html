@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groep 8 — Rekenen &amp; Taal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">8</span>
+        <div>
+          <strong data-i18n="siteTitle">Groep 8 Oefenen</strong>
+          <span data-i18n="siteSubtitle">Rekenen &amp; Nederlandse taal</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="plan-badge" id="plan-badge" hidden></span>
+        <button type="button" class="btn-unsubscribe hidden" id="btn-unsubscribe" data-i18n="unsubscribeBtn">Opzeggen</button>
+        <button type="button" class="btn-upgrade" id="btn-upgrade" data-i18n="upgradeBtn">Upgrade</button>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="nl">NL</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="free-banner hidden" id="free-banner">
+      <div class="free-banner-inner">
+        <span class="free-banner-icon">🔒</span>
+        <div>
+          <strong data-i18n="freeBannerTitle">Gratis versie — beperkt</strong>
+          <p data-i18n="freeBannerText">Je hebt maar 2 opdrachten per rekenen/taal-onderwerp. Cito-info is gratis; oefeningen en printen via Premium.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="free-banner-upgrade" data-i18n="freeBannerBtn">Bekijk Premium</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Oefen voor groep 8</h1>
+      <p data-i18n="heroText">Interactieve opdrachten over rekenen en de Nederlandse taal — precies zoals op de basisschool.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" id="stat-streak">0</span>
+          <span data-i18n="statStreak">Dagen streak</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-progress-pct">0%</span>
+          <span data-i18n="statProgress">Voortgang</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-math">0</span>
+          <span data-i18n="statMath">Reken-opdrachten</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-taal">0</span>
+          <span data-i18n="statTaal">Taal-opdrachten</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-lezen">0</span>
+          <span data-i18n="statLezen">Lees-opdrachten</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-cito">0</span>
+          <span data-i18n="statCito">Cito-opdrachten</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-score">0</span>
+          <span data-i18n="statScore">Goed beantwoord</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="btn-oefentoets" data-i18n="oefentoetsBtn">Start tijdsoefentoets (45 min)</button>
+        <p class="hero-progress-text" id="hero-progress-text"></p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="math" role="tab" aria-selected="true">
+        <span class="tab-icon">🔢</span>
+        <span data-i18n="tabMath">Rekenen</span>
+      </button>
+      <button type="button" class="tab" data-tab="taal" role="tab" aria-selected="false">
+        <span class="tab-icon">📖</span>
+        <span data-i18n="tabTaal">Nederlandse taal</span>
+      </button>
+      <button type="button" class="tab" data-tab="lezen" role="tab" aria-selected="false">
+        <span class="tab-icon">📰</span>
+        <span data-i18n="tabLezen">Lezen</span>
+      </button>
+      <button type="button" class="tab" data-tab="cito" role="tab" aria-selected="false">
+        <span class="tab-icon">🎓</span>
+        <span data-i18n="tabCito">Cito en doorstroomtoets</span>
+      </button>
+      <button type="button" class="tab" data-tab="info" role="tab" aria-selected="false">
+        <span class="tab-icon">ℹ️</span>
+        <span data-i18n="tabInfo">Over groep 8</span>
+      </button>
+    </nav>
+
+    <!-- REKENEN -->
+    <section class="panel active" id="panel-math" role="tabpanel">
+      <div class="panel-header">
+        <h2 data-i18n="mathTitle">Rekenen — groep 8</h2>
+        <p data-i18n="mathDesc">Breuken, procenten, verhoudingen, meetkunde en meer.</p>
+        <div class="print-toolbar">
+          <label class="print-option">
+            <input type="checkbox" id="math-print-answers">
+            <span data-i18n="printWithAnswers">Inclusief antwoordmodel</span>
+          </label>
+          <p class="print-hint" data-i18n="printHint">Tip: vink "Inclusief antwoordmodel" aan voor de uitwerkingen.</p>
+        </div>
+      </div>
+      <div class="topic-grid" id="math-topics"></div>
+      <div class="exercise-area hidden" id="math-exercise">
+        <button type="button" class="back-btn" id="math-back" data-i18n="backTopics">← Terug naar onderwerpen</button>
+        <div class="exercise-toolbar">
+          <button type="button" class="btn btn-print" id="math-print" data-i18n="printTopic">Print dit onderwerp</button>
+        </div>
+        <div class="exercise-card">
+          <span class="exercise-badge" id="math-badge"></span>
+          <h3 id="math-question"></h3>
+          <div class="answer-row" id="math-answer-area"></div>
+          <div class="feedback hidden" id="math-feedback"></div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-primary" id="math-check" data-i18n="checkAnswer">Controleer</button>
+            <button type="button" class="btn btn-secondary" id="math-next" data-i18n="nextQuestion">Volgende vraag</button>
+          </div>
+        </div>
+        <div class="paywall-card hidden" id="math-paywall"></div>
+        <div class="progress-bar"><div class="progress-fill" id="math-progress"></div></div>
+        <p class="progress-label"><span id="math-progress-text">0 / 0</span></p>
+      </div>
+    </section>
+
+    <!-- TAAL -->
+    <section class="panel" id="panel-taal" role="tabpanel">
+      <div class="panel-header">
+        <h2 data-i18n="taalTitle">Nederlandse taal — groep 8</h2>
+        <p data-i18n="taalDesc">Spelling, grammatica, woordenschat, zinsbouw en taalverzorging.</p>
+        <div class="print-toolbar">
+          <label class="print-option">
+            <input type="checkbox" id="taal-print-answers">
+            <span data-i18n="printWithAnswers">Inclusief antwoordmodel</span>
+          </label>
+          <p class="print-hint" data-i18n="printHint">Tip: vink "Inclusief antwoordmodel" aan voor de uitwerkingen.</p>
+        </div>
+      </div>
+      <div class="topic-grid" id="taal-topics"></div>
+      <div class="exercise-area hidden" id="taal-exercise">
+        <button type="button" class="back-btn" id="taal-back" data-i18n="backTopics">← Terug naar onderwerpen</button>
+        <div class="exercise-toolbar">
+          <button type="button" class="btn btn-print" id="taal-print" data-i18n="printTopic">Print dit onderwerp</button>
+        </div>
+        <div class="exercise-card">
+          <span class="exercise-badge" id="taal-badge"></span>
+          <h3 id="taal-question"></h3>
+          <div class="answer-row" id="taal-answer-area"></div>
+          <div class="feedback hidden" id="taal-feedback"></div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-primary" id="taal-check" data-i18n="checkAnswer">Controleer</button>
+            <button type="button" class="btn btn-secondary" id="taal-next" data-i18n="nextQuestion">Volgende vraag</button>
+          </div>
+        </div>
+        <div class="paywall-card hidden" id="taal-paywall"></div>
+        <div class="progress-bar"><div class="progress-fill" id="taal-progress"></div></div>
+        <p class="progress-label"><span id="taal-progress-text">0 / 0</span></p>
+      </div>
+    </section>
+
+    <!-- LEZEN -->
+    <section class="panel" id="panel-lezen" role="tabpanel">
+      <div class="panel-header">
+        <h2 data-i18n="lezenTitle">Lezen — groep 8</h2>
+        <p data-i18n="lezenDesc">Begrijpend lezen met langere teksten — zoals op Cito en doorstroomtoets (30%).</p>
+        <div class="print-toolbar">
+          <label class="print-option">
+            <input type="checkbox" id="lezen-print-answers">
+            <span data-i18n="printWithAnswers">Inclusief antwoordmodel</span>
+          </label>
+          <p class="print-hint" data-i18n="printHint">Tip: vink "Inclusief antwoordmodel" aan voor de uitwerkingen.</p>
+        </div>
+      </div>
+      <div class="topic-grid" id="lezen-topics"></div>
+      <div class="exercise-area hidden" id="lezen-exercise">
+        <button type="button" class="back-btn" id="lezen-back" data-i18n="backTopics">← Terug naar onderwerpen</button>
+        <div class="exercise-toolbar">
+          <button type="button" class="btn btn-print" id="lezen-print" data-i18n="printTopic">Print dit onderwerp</button>
+        </div>
+        <div class="exercise-card lezen-card">
+          <span class="exercise-badge" id="lezen-badge"></span>
+          <h3 id="lezen-question" class="lezen-question"></h3>
+          <div class="answer-row" id="lezen-answer-area"></div>
+          <div class="feedback hidden" id="lezen-feedback"></div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-primary" id="lezen-check" data-i18n="checkAnswer">Controleer</button>
+            <button type="button" class="btn btn-secondary" id="lezen-next" data-i18n="nextQuestion">Volgende vraag</button>
+          </div>
+        </div>
+        <div class="paywall-card hidden" id="lezen-paywall"></div>
+        <div class="progress-bar"><div class="progress-fill" id="lezen-progress"></div></div>
+        <p class="progress-label"><span id="lezen-progress-text">0 / 0</span></p>
+      </div>
+    </section>
+
+    <!-- CITOTOETS -->
+    <section class="panel" id="panel-cito" role="tabpanel">
+      <div class="panel-header">
+        <h2 data-i18n="citoTitle">Cito en doorstroomtoets</h2>
+        <p data-i18n="citoDesc">Alles over Cito, schooladvies, IEP (doorstroomtoets) en de doorstroomtoets — plus oefenopdrachten.</p>
+      </div>
+      <div class="cito-info-grid">
+        <article class="cito-info-card">
+          <h3 data-i18n="citoWhatTitle">Wat zijn Cito en doorstroomtoets?</h3>
+          <p data-i18n="citoWhatText">Cito en de doorstroomtoets zijn belangrijke eindtoetsen in groep 8.</p>
+        </article>
+        <article class="cito-info-card">
+          <h3 data-i18n="citoIepTitle">Cito vs IEP (doorstroomtoets)</h3>
+          <p data-i18n="citoIepText">Beide zijn erkende eindtoetsen.</p>
+        </article>
+        <article class="cito-info-card">
+          <h3 data-i18n="citoAdviesTitle">Schooladvies</h3>
+          <p data-i18n="citoAdviesText">Advies voor vmbo, havo of vwo.</p>
+        </article>
+        <article class="cito-info-card">
+          <h3 data-i18n="citoDoorstroomTitle">Doorstroomtoets</h3>
+          <p data-i18n="citoDoorstroomText">Naar een hoger niveau proberen.</p>
+        </article>
+        <article class="cito-info-card cito-info-wide">
+          <h3 data-i18n="citoTimelineTitle">Tijdlijn groep 8</h3>
+          <ul id="cito-timeline-list"></ul>
+        </article>
+      </div>
+
+      <section class="doorstroom-block" id="doorstroom-block">
+        <h3 data-i18n="doorstroomBlockTitle">Procenten &amp; niveaus</h3>
+        <p class="doorstroom-block-intro" data-i18n="doorstroomBlockIntro">Bij Cito, IEP (doorstroomtoets) én de doorstroomtoets tellen drie onderdelen mee voor je toetsadvies: rekenen 45%, lezen 30%, taalverzorging 25%. Taal samen = 55%.</p>
+
+        <h4 class="doorstroom-subhead" data-i18n="doorstroomGeneralTitle">Wat is de doorstroomtoets?</h4>
+        <p class="doorstroom-block-intro" data-i18n="doorstroomGeneralText">De doorstroomtoets is een extra kans voor leerlingen met een lager schooladvies die toch een hoger niveau willen proberen.</p>
+
+        <div class="weight-chart weight-chart-compact">
+          <div class="weight-row">
+            <span class="weight-label" data-i18n="doorstroomLabelRekenen">Rekenen</span>
+            <div class="weight-bar-wrap"><div class="weight-bar weight-rekenen" style="width:45%"></div></div>
+            <span class="weight-pct">45%</span>
+          </div>
+          <div class="weight-row">
+            <span class="weight-label" data-i18n="doorstroomLabelLezen">Lezen</span>
+            <div class="weight-bar-wrap"><div class="weight-bar weight-lezen" style="width:30%"></div></div>
+            <span class="weight-pct">30%</span>
+          </div>
+          <div class="weight-row">
+            <span class="weight-label" data-i18n="doorstroomLabelTaalverz">Taalverzorging</span>
+            <div class="weight-bar-wrap"><div class="weight-bar weight-taalverz" style="width:25%"></div></div>
+            <span class="weight-pct">25%</span>
+          </div>
+        </div>
+
+        <div class="weight-summary">
+          <article class="summary-card summary-math">
+            <h4 data-i18n="doorstroomSummaryMathTitle">Rekenen = 45%</h4>
+            <p data-i18n="doorstroomSummaryMathText">Getallen, verhoudingen, meten &amp; meetkunde. Het zwaarstwegende deel.</p>
+          </article>
+          <article class="summary-card summary-taal">
+            <h4 data-i18n="doorstroomSummaryTaalTitle">Taal totaal = 55%</h4>
+            <p data-i18n="doorstroomSummaryTaalText">Lezen (30%) + taalverzorging (25%). Spelling, werkwoorden, zinsbouw.</p>
+          </article>
+        </div>
+
+        <h4 class="doorstroom-subhead" data-i18n="doorstroomNiveauTitle">Schoolniveaus: vmbo → havo → vwo</h4>
+        <div class="niveau-ladder" id="niveau-ladder"></div>
+
+        <h4 class="doorstroom-subhead" data-i18n="doorstroomAdviesTitle">Toetsadvies-categorieën</h4>
+        <p class="doorstroom-block-intro doorstroom-block-intro-sm" data-i18n="doorstroomAdviesIntro">Na Cito of IEP (doorstroomtoets) krijg je een toetsadvies: een categorie tussen twee schoolniveaus.</p>
+        <h4 class="doorstroom-subhead doorstroom-subhead-sm" data-i18n="doorstroomAdviesExplainTitle">Uitleg per advies-categorie</h4>
+        <p class="doorstroom-block-intro doorstroom-block-intro-sm" data-i18n="doorstroomAdviesExplainText">Van laag naar hoog — hoe hoger de categorie, hoe moeilijker het voortgezet onderwijs past bij je score:</p>
+        <ul class="advies-list" id="doorstroom-advies-list"></ul>
+
+        <h4 class="doorstroom-subhead" data-i18n="doorstroomWhenTitle">Wanneer &amp; voor wie?</h4>
+        <ul class="info-bullets" id="doorstroom-when-list"></ul>
+      </section>
+
+      <section class="cito-exercises-section" id="cito-exercises-section">
+      <h3 class="cito-exercises-heading" data-i18n="citoExercisesTitle">Oefenopdrachten</h3>
+      <div class="cito-exercises-banner hidden" id="cito-exercises-banner" aria-live="polite">
+        <div class="cito-exercises-banner-inner">
+          <span class="cito-exercises-banner-icon">🔒</span>
+          <div>
+            <strong data-i18n="citoLockedTitle">Oefenopdrachten zijn Premium</strong>
+            <p data-i18n="citoLockedText">Alle uitleg hierboven is gratis. De oefenopdrachten hieronder zijn alleen voor Premium.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="cito-exercises-upgrade" data-i18n="freeBannerBtn">Bekijk Premium</button>
+        </div>
+      </div>
+      <div class="print-toolbar">
+        <label class="print-option">
+          <input type="checkbox" id="cito-print-answers">
+          <span data-i18n="printWithAnswers">Inclusief antwoordmodel</span>
+        </label>
+      </div>
+      <div class="topic-grid" id="cito-topics"></div>
+      <div class="exercise-area hidden" id="cito-exercise">
+        <button type="button" class="back-btn" id="cito-back" data-i18n="backTopics">← Terug naar onderwerpen</button>
+        <div class="exercise-toolbar">
+          <button type="button" class="btn btn-print" id="cito-print" data-i18n="printTopic">Print dit onderwerp</button>
+        </div>
+        <div class="exercise-card cito-card">
+          <span class="exercise-badge" id="cito-badge"></span>
+          <h3 id="cito-question"></h3>
+          <div class="answer-row" id="cito-answer-area"></div>
+          <div class="feedback hidden" id="cito-feedback"></div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-primary" id="cito-check" data-i18n="checkAnswer">Controleer</button>
+            <button type="button" class="btn btn-secondary" id="cito-next" data-i18n="nextQuestion">Volgende vraag</button>
+          </div>
+        </div>
+        <div class="paywall-card hidden" id="cito-paywall"></div>
+        <div class="progress-bar cito-progress"><div class="progress-fill" id="cito-progress"></div></div>
+        <p class="progress-label"><span id="cito-progress-text">0 / 0</span></p>
+      </div>
+      </section>
+    </section>
+
+    <!-- INFO -->
+    <section class="panel" id="panel-info" role="tabpanel">
+      <div class="info-grid">
+        <article class="info-card info-wide info-about-card" id="info-about">
+          <p class="info-about-badge" aria-hidden="true">👋</p>
+          <h2 id="info-about-title"></h2>
+          <p class="info-about-lead" id="info-about-lead"></p>
+          <div class="info-about-body" id="info-about-body"></div>
+        </article>
+        <article class="info-card">
+          <h2 data-i18n="infoMathTitle">Rekenen in groep 8</h2>
+          <ul id="info-math-list"></ul>
+        </article>
+        <article class="info-card">
+          <h2 data-i18n="infoTaalTitle">Taal in groep 8</h2>
+          <ul id="info-taal-list"></ul>
+        </article>
+        <article class="info-card info-wide">
+          <h2 data-i18n="infoCitotoets">Cito en doorstroomtoets</h2>
+          <p data-i18n="infoCitotoetsText">In groep 8 oefen je voor Cito en IEP (doorstroomtoets). Rekenen en taal zijn het belangrijkst. Oefen elke dag een beetje!</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer">Groep 8 Oefensite — voor leerlingen, ouders en leerkrachten</p>
+  </footer>
+
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+
+  <div class="modal-overlay hidden" id="pricing-modal" role="dialog" aria-modal="true" aria-labelledby="pricing-title">
+    <div class="modal pricing-modal">
+      <button type="button" class="modal-close" id="pricing-close" aria-label="Close">&times;</button>
+      <h2 id="pricing-title" data-i18n="pricingTitle">Kies je plan</h2>
+      <p class="modal-sub" data-i18n="pricingSub">Meer oefenen = beter scoren op Cito en doorstroomtoets</p>
+      <div class="pricing-grid">
+        <article class="pricing-card pricing-free">
+          <h3 data-i18n="planFree">Gratis</h3>
+          <p class="pricing-price" data-i18n="planFreePrice">€0</p>
+          <ul class="pricing-features pricing-features-bad">
+            <li data-i18n="planFreeF1">2 onderwerpen rekenen</li>
+            <li data-i18n="planFreeF2">2 onderwerpen taal</li>
+            <li data-i18n="planFreeF3">Slechts 2 opdrachten per onderwerp</li>
+            <li data-i18n="planFreeF4">Cito-info gratis, oefeningen Premium</li>
+            <li data-i18n="planFreeF5">Geen printen</li>
+          </ul>
+          <span class="pricing-current hidden" id="current-free" data-i18n="planCurrent">Huidig plan</span>
+        </article>
+        <article class="pricing-card pricing-trial">
+          <span class="pricing-tag" data-i18n="planTrialTag">Populair</span>
+          <h3 data-i18n="planTrial">Gratis proefperiode</h3>
+          <p class="pricing-price" data-i18n="planTrialPrice">2 dagen gratis</p>
+          <ul class="pricing-features">
+            <li data-i18n="planTrialF1">Alle 395+ opdrachten</li>
+            <li data-i18n="planTrialF2">Cito en doorstroomtoets</li>
+            <li data-i18n="planTrialF3">Printen met antwoordmodel</li>
+            <li data-i18n="planTrialF4">Geen creditcard nodig</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block" id="btn-start-trial" data-i18n="planTrialBtn">Start proefperiode</button>
+          <p class="pricing-note hidden" id="trial-used-note" data-i18n="planTrialUsed">Proefperiode al gebruikt</p>
+        </article>
+        <article class="pricing-card pricing-premium">
+          <h3 data-i18n="planPremium">Premium</h3>
+          <p class="pricing-price"><span data-i18n="planPremiumPrice">€4,99</span><small data-i18n="planPremiumPer">/maand</small></p>
+          <ul class="pricing-features">
+            <li data-i18n="planPremiumF1">Alle opdrachten — onbeperkt</li>
+            <li data-i18n="planPremiumF2">Cito &amp; doorstroom-oefeningen</li>
+            <li data-i18n="planPremiumF3">Print &amp; antwoordmodel</li>
+            <li data-i18n="planPremiumF4">Nieuwe opdrachten elke maand</li>
+          </ul>
+          <button type="button" class="btn btn-premium btn-block" id="btn-subscribe" data-i18n="planPremiumBtn">Abonneer nu</button>
+          <button type="button" class="btn btn-unsubscribe btn-block hidden" id="btn-cancel-subscription" data-i18n="unsubscribeBtn">Opzeggen</button>
+          <p class="pricing-demo" data-i18n="planDemoNote">Demo — geen echte betaling</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="oefentoets-modal" role="dialog" aria-modal="true">
+    <div class="modal oefentoets-modal">
+      <button type="button" class="modal-close" id="oefentoets-close" aria-label="Close">&times;</button>
+      <div id="oefentoets-intro">
+        <h2 data-i18n="oefentoetsTitle">Tijdsoefentoets</h2>
+        <p data-i18n="oefentoetsIntro">20 gemengde opdrachten — 45 minuten. Premium only.</p>
+        <button type="button" class="btn btn-primary btn-block" id="oefentoets-start" data-i18n="oefentoetsStart">Start toets</button>
+      </div>
+      <div id="oefentoets-active" class="hidden">
+        <div class="oefentoets-header">
+          <span class="oefentoets-timer" id="oefentoets-timer">45:00</span>
+          <span data-i18n="oefentoetsTimeLeft">Tijd over</span>
+          <span class="oefentoets-qnum" id="oefentoets-qnum">1 / 20</span>
+        </div>
+        <span class="exercise-badge" id="oefentoets-section"></span>
+        <h3 id="oefentoets-question" class="lezen-question"></h3>
+        <div class="answer-row" id="oefentoets-answer"></div>
+        <div class="oefentoets-actions">
+          <button type="button" class="btn btn-secondary" id="oefentoets-quit" data-i18n="oefentoetsQuit">Stoppen</button>
+          <button type="button" class="btn btn-primary" id="oefentoets-next" data-i18n="oefentoetsNext">Volgende</button>
+        </div>
+      </div>
+      <div id="oefentoets-results" class="hidden">
+        <h2 data-i18n="oefentoetsResults">Resultaat</h2>
+        <p class="oefentoets-score" id="oefentoets-score"></p>
+        <div class="oefentoets-advies" id="oefentoets-advies"></div>
+        <button type="button" class="btn btn-primary" id="oefentoets-done">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cookie-banner hidden" id="cookie-banner" role="dialog" aria-live="polite">
+    <div class="cookie-banner-inner">
+      <div>
+        <strong data-i18n="cookieTitle">Cookies &amp; opslag</strong>
+        <p data-i18n="cookieText">We gebruiken localStorage voor voortgang, taal en abonnement.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="cookie-accept" data-i18n="cookieAccept">Akkoord</button>
+    </div>
+  </div>
+
+  <script src="translations.js"></script>
+  <script src="exercises.js"></script>
+  <script src="lezen-exercises.js"></script>
+  <script src="cito-exercises.js"></script>
+  <script src="exercises-extra.js"></script>
+  <script src="oefentoets.js"></script>
+  <script src="progress.js"></script>
+  <script src="cookies.js"></script>
+  <script src="subscription.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
