@@ -29,8 +29,8 @@ const TRANSLATIONS = {
     infoTaalTitle: 'Taal in groep 8',
     infoCitotoets: 'Cito en doorstroomtoets',
     infoCitotoetsText: 'In groep 8 oefen je voor Cito en IEP (doorstroomtoets). Rekenen en taal zijn het belangrijkst. Oefen elke dag een beetje!',
-    infoAboutTitle: 'Over mij — wie heeft deze site gemaakt?',
-    infoAboutLead: 'Hoi! Ik ben 13 jaar oud en ik heb deze hele oefensite zelf gebouwd.',
+    infoAboutTitle: 'Over mij — Stepan heeft deze site gemaakt',
+    infoAboutLead: 'Hoi! Ik ben Stepan, ik ben 13 jaar oud en ik heb deze hele oefensite zelf gebouwd.',
     infoAboutParagraphs: [
       'Ja, echt waar: alle opdrachten, de Cito-uitleg, de tijdsoefentoets, de voortgang, de streak en zelfs de Premium-demo — dat is allemaal door mij gemaakt. Geen groot bedrijf erachter, geen team van volwassenen die alles voor me hebben gedaan. Gewoon ik, achter mijn laptop, na school en in het weekend.',
       'Ik zit zelf in groep 8 en ik weet hoe het voelt als Cito en de doorstroomtoets dichterbij komen. Rekenen, taal, begrijpend lezen… soms lijkt het alsof het nooit ophoudt. Ik wilde een plek waar je snel kunt oefenen, zonder gedoe — gewoon openen, een onderwerp kiezen, en beginnen.',
@@ -267,8 +267,8 @@ const TRANSLATIONS = {
     infoTaalTitle: 'Language in grade 8',
     infoCitotoets: 'Cito and doorstroomtoets',
     infoCitotoetsText: 'In grade 8 you prepare for Cito and IEP (doorstroomtoets). Math and language matter most. Practice a little every day!',
-    infoAboutTitle: 'About me — who made this site?',
-    infoAboutLead: 'Hi! I\'m 13 years old and I built this entire practice site on my own.',
+    infoAboutTitle: 'About me — Stepan made this site',
+    infoAboutLead: 'Hi! I\'m Stepan, I\'m 13 years old and I built this entire practice site on my own.',
     infoAboutParagraphs: [
       'Seriously: all the exercises, the Cito explanations, the timed practice test, progress tracking, streaks, and even the Premium demo — I made all of that myself. No big company behind it, no team of adults doing the work for me. Just me, behind my laptop, after school and on weekends.',
       'I\'m in grade 8 myself and I know what it feels like when Cito and the doorstroomtoets get closer. Math, language, reading comprehension… sometimes it feels like it never stops. I wanted a place where you can practice quickly, without hassle — just open it, pick a topic, and start.',
