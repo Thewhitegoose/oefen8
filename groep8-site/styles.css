@@ -802,15 +802,47 @@ body {
   margin-bottom: 1.15rem;
 }
 
-.info-about-body p {
+.info-about-body p,
+.info-about-extra p,
+.info-how-body p {
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.7;
   margin-bottom: 0.9rem;
 }
 
-.info-about-body p:last-child {
+.info-about-body p:last-child,
+.info-about-extra p:last-child,
+.info-how-body p:last-child {
   margin-bottom: 0;
+}
+
+.info-about-extra {
+  margin-top: 0.9rem;
+}
+
+.info-how-card {
+  border-left: 4px solid var(--accent-2);
+}
+
+.info-how-card h2 {
+  color: var(--accent-2);
+}
+
+.info-more-btn {
+  margin-top: 0.85rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.info-more-btn:hover {
+  text-decoration: underline;
 }
 
 .info-card h2 {
@@ -819,7 +851,7 @@ body {
   color: var(--accent);
 }
 
-.info-card:nth-child(2) h2 { color: var(--accent-2); }
+.info-card:nth-child(3) h2 { color: var(--accent-2); }
 
 .info-card ul {
   list-style: none;
@@ -842,7 +874,7 @@ body {
   color: var(--accent);
 }
 
-.info-card:nth-child(2) li::before { color: var(--accent-2); }
+.info-card:nth-child(3) li::before { color: var(--accent-2); }
 
 .info-card p { color: var(--text-muted); font-size: 0.95rem; }
 

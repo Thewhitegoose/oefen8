@@ -47,6 +47,7 @@
 
   let oefentoetsState = null;
   let oefentoetsTimer = null;
+  let aboutExpanded = false;
 
   const KINDS = [
     'math',
@@ -317,12 +318,32 @@
     const title = document.getElementById('info-about-title');
     const lead = document.getElementById('info-about-lead');
     const body = document.getElementById('info-about-body');
+    const extra = document.getElementById('info-about-extra');
+    const moreBtn = document.getElementById('info-about-more');
+    const howTitle = document.getElementById('info-how-title');
+    const howBody = document.getElementById('info-how-body');
     if (!title || !lead || !body) return;
 
+    const dict = TRANSLATIONS[lang] || {};
     title.textContent = t('infoAboutTitle');
     lead.textContent = t('infoAboutLead');
-    const paragraphs = TRANSLATIONS[lang]?.infoAboutParagraphs || [];
+    const paragraphs = dict.infoAboutParagraphs || [];
+    const moreParagraphs = dict.infoAboutMoreParagraphs || [];
     body.innerHTML = paragraphs.map((p) => `<p>${p}</p>`).join('');
+    if (extra) {
+      extra.innerHTML = moreParagraphs.map((p) => `<p>${p}</p>`).join('');
+      extra.classList.toggle('hidden', !aboutExpanded);
+    }
+    if (moreBtn) {
+      moreBtn.classList.toggle('hidden', moreParagraphs.length === 0);
+      moreBtn.setAttribute('aria-expanded', aboutExpanded ? 'true' : 'false');
+      moreBtn.textContent = aboutExpanded ? t('infoReadLess') : t('infoReadMore');
+    }
+    if (howTitle) howTitle.textContent = t('infoHowTitle');
+    if (howBody) {
+      const howParagraphs = dict.infoHowParagraphs || [];
+      howBody.innerHTML = howParagraphs.map((p) => `<p>${p}</p>`).join('');
+    }
   }
 
   function renderInfoLists() {
@@ -972,6 +993,10 @@
     if (print) print.addEventListener('click', () => printCurrentTopic(kind));
   });
 
+  document.getElementById('info-about-more')?.addEventListener('click', () => {
+    aboutExpanded = !aboutExpanded;
+    renderAboutSection();
+  });
   document.getElementById('btn-upgrade')?.addEventListener('click', openPricingModal);
   document.getElementById('free-banner-upgrade')?.addEventListener('click', openPricingModal);
   document.getElementById('pricing-close')?.addEventListener('click', closePricingModal);
